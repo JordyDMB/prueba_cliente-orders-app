@@ -1,0 +1,92 @@
+services:
+
+  # Base de datos SQL Server 2022
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: clienteorders-sqlserver
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "TuPassw0rdSegura!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'TuPassw0rdSegura!' -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - clienteorders-net
+
+  # Microservicio de Autenticacion (puerto 5001)
+  auth-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.auth-api
+    container_name: clienteorders-auth-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:5001"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=ClienteOrdersDb;User Id=sa;Password=TuPassw0rdSegura!;TrustServerCertificate=True;Encrypt=False"
+      Jwt__Secret: "ClienteOrdersDevSecretKey-ChangeMe-AtLeast32Chars"
+      Jwt__Issuer: "ClienteOrders.API"
+      Jwt__Audience: "ClienteOrders.Web"
+      Jwt__ExpirationMinutes: "60"
+    ports:
+      - "5001:5001"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+      - clienteorders-net
+
+  # Microservicio de Clientes y Pedidos (puerto 5004)
+  # Se encarga ademas de aplicar las migraciones de base de datos al iniciar
+  clienteorders-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: clienteorders-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:5004"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=ClienteOrdersDb;User Id=sa;Password=TuPassw0rdSegura!;TrustServerCertificate=True;Encrypt=False"
+      Jwt__Secret: "ClienteOrdersDevSecretKey-ChangeMe-AtLeast32Chars"
+      Jwt__Issuer: "ClienteOrders.API"
+      Jwt__Audience: "ClienteOrders.Web"
+      Jwt__ExpirationMinutes: "60"
+      Services__AuthApi: "http://auth-api:5001"
+    ports:
+      - "5004:5004"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+      - clienteorders-net
+
+  # Frontend Angular servido por Nginx con reverse proxy hacia los dos microservicios
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: clienteorders-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - auth-api
+      - clienteorders-api
+    networks:
+      - clienteorders-net
+
+networks:
+  clienteorders-net:
+    driver: bridge
+
+volumes:
+  sqlserver-data:

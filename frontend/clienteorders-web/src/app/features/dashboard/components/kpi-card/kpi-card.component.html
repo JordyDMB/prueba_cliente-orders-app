@@ -1,0 +1,18 @@
+<mat-card class="kpi-card" [ngClass]="'kpi-' + color()">
+  <mat-card-content>
+    <div class="kpi-icon">
+      <mat-icon>{{ icon() }}</mat-icon>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">{{ label() }}</div>
+      @if (loading()) {
+        <div class="kpi-value placeholder">-</div>
+      } @else {
+        <div class="kpi-value">{{ value() }}</div>
+      }
+      @if (subtitle()) {
+        <div class="kpi-subtitle">{{ subtitle() }}</div>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>

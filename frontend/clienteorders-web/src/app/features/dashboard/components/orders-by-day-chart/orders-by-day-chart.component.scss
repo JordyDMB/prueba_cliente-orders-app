@@ -1,0 +1,22 @@
+.chart-card {
+  height: 100%;
+  border-radius: 8px;
+}
+
+mat-card-content {
+  height: 360px;
+  padding-top: 16px;
+}
+
+ngx-charts-line-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.empty-chart {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--mat-sys-on-surface-variant);
+}

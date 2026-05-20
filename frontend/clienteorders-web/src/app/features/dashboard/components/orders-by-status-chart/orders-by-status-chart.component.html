@@ -1,0 +1,20 @@
+<mat-card class="chart-card">
+  <mat-card-header>
+    <mat-card-title>Distribucion por estado</mat-card-title>
+    <mat-card-subtitle>Pedidos pendientes, completados y cancelados</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @if (!hasData()) {
+      <div class="empty-chart">No hay datos para mostrar.</div>
+    } @else {
+      <ngx-charts-pie-chart
+        [results]="chartData()"
+        [scheme]="colorScheme"
+        [legend]="true"
+        [labels]="true"
+        [doughnut]="true"
+        [arcWidth]="0.4"
+      />
+    }
+  </mat-card-content>
+</mat-card>

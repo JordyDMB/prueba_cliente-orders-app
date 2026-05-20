@@ -1,0 +1,82 @@
+.kpi-card {
+  height: 100%;
+  border-radius: 8px;
+}
+
+mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.kpi-icon {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.kpi-icon mat-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+}
+
+.kpi-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.kpi-label {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.kpi-value {
+  margin-top: 4px;
+  color: var(--mat-sys-on-surface);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpi-value.placeholder {
+  color: var(--mat-sys-outline);
+}
+
+.kpi-subtitle {
+  margin-top: 4px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.75rem;
+}
+
+.kpi-primary .kpi-icon {
+  background: #e3f2fd;
+  color: #0d47a1;
+}
+
+.kpi-success .kpi-icon {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.kpi-warning .kpi-icon {
+  background: #fff8e1;
+  color: #ef6c00;
+}
+
+.kpi-danger .kpi-icon {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+.kpi-neutral .kpi-icon {
+  background: #eceff1;
+  color: #455a64;
+}

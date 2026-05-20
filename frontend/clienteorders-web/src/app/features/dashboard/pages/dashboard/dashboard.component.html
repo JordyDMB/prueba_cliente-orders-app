@@ -1,0 +1,93 @@
+<app-page-header title="Dashboard" description="Resumen de actividad del negocio">
+  <button
+    mat-icon-button
+    type="button"
+    aria-label="Refrescar dashboard"
+    matTooltip="Refrescar"
+    [disabled]="loading()"
+    (click)="refresh()"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>
+</app-page-header>
+
+<mat-card class="filters-card">
+  <mat-card-content>
+    <form [formGroup]="filtersForm" class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Desde</mat-label>
+        <input matInput [matDatepicker]="fromPicker" formControlName="fromDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="fromPicker" />
+        <mat-datepicker #fromPicker />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Hasta</mat-label>
+        <input matInput [matDatepicker]="toPicker" formControlName="toDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="toPicker" />
+        <mat-datepicker #toPicker />
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (error()) {
+  <div class="error-banner">{{ error() }}</div>
+}
+
+<section class="kpi-grid">
+  <app-kpi-card
+    label="Total pedidos"
+    [value]="totalOrders()"
+    icon="receipt_long"
+    color="primary"
+    [loading]="loading()"
+  />
+
+  <app-kpi-card
+    label="Completados"
+    [value]="completedOrders()"
+    icon="check_circle"
+    color="success"
+    [subtitle]="completionRate() + ' del total'"
+    [loading]="loading()"
+  />
+
+  <app-kpi-card
+    label="Pendientes"
+    [value]="pendingOrders()"
+    icon="pending_actions"
+    color="warning"
+    [loading]="loading()"
+  />
+
+  <app-kpi-card
+    label="Clientes activos"
+    [value]="activeCustomers()"
+    icon="people"
+    color="neutral"
+    [loading]="loading()"
+  />
+</section>
+
+<section class="kpi-grid revenue-grid">
+  <app-kpi-card
+    label="Monto total"
+    [value]="totalRevenue()"
+    icon="payments"
+    color="success"
+    subtitle="Pedidos del rango seleccionado"
+    [loading]="loading()"
+  />
+</section>
+
+@if (stats(); as currentStats) {
+  <section class="charts-grid">
+    <app-orders-by-day-chart [data]="currentStats.dailyActivity" class="chart-wide" />
+    <app-orders-by-status-chart [data]="ordersByStatus()" class="chart-narrow" />
+  </section>
+} @else if (loading()) {
+  <div class="loading-container">
+    <mat-spinner />
+  </div>
+}

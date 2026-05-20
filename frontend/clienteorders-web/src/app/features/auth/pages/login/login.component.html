@@ -1,0 +1,55 @@
+<h2>Iniciar sesion</h2>
+<p class="auth-subtitle">Acceso al panel de gestion</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" autocomplete="email" formControlName="email" />
+    @if (form.controls.email.hasError('required') && form.controls.email.touched) {
+      <mat-error>El email es requerido.</mat-error>
+    }
+    @if (form.controls.email.hasError('email')) {
+      <mat-error>Formato de email invalido.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      [type]="hidePassword() ? 'password' : 'text'"
+      autocomplete="current-password"
+      formControlName="password"
+    />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      aria-label="Mostrar u ocultar password"
+      (click)="togglePasswordVisibility()"
+    >
+      <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+    @if (form.controls.password.hasError('required') && form.controls.password.touched) {
+      <mat-error>El password es requerido.</mat-error>
+    }
+  </mat-form-field>
+
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  <button mat-flat-button type="submit" class="full-width" [disabled]="form.invalid || loading()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <mat-icon>login</mat-icon>
+    }
+    Iniciar sesion
+  </button>
+</form>
+
+<div class="auth-footer">
+  <span>No tienes cuenta?</span>
+  <a mat-button routerLink="/auth/register">Registrate</a>
+</div>

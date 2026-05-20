@@ -1,0 +1,105 @@
+<h2>Crear cuenta</h2>
+<p class="auth-subtitle">Registro para gestionar clientes y pedidos</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline">
+    <mat-label>Nombre completo</mat-label>
+    <input matInput type="text" autocomplete="name" formControlName="fullName" />
+    @if (form.controls.fullName.hasError('required') && form.controls.fullName.touched) {
+      <mat-error>El nombre es requerido.</mat-error>
+    }
+    @if (form.controls.fullName.hasError('minlength')) {
+      <mat-error>Ingresa al menos 2 caracteres.</mat-error>
+    }
+    @if (form.controls.fullName.hasError('maxlength')) {
+      <mat-error>Maximo 200 caracteres.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" autocomplete="email" formControlName="email" />
+    @if (form.controls.email.hasError('required') && form.controls.email.touched) {
+      <mat-error>El email es requerido.</mat-error>
+    }
+    @if (form.controls.email.hasError('email')) {
+      <mat-error>Formato de email invalido.</mat-error>
+    }
+    @if (form.controls.email.hasError('maxlength')) {
+      <mat-error>Maximo 256 caracteres.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      [type]="hidePassword() ? 'password' : 'text'"
+      autocomplete="new-password"
+      formControlName="password"
+    />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      aria-label="Mostrar u ocultar password"
+      (click)="togglePasswordVisibility()"
+    >
+      <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+    @if (form.controls.password.hasError('required') && form.controls.password.touched) {
+      <mat-error>El password es requerido.</mat-error>
+    }
+    @if (form.controls.password.hasError('minlength')) {
+      <mat-error>Debe tener al menos 8 caracteres.</mat-error>
+    }
+    @if (form.controls.password.hasError('pattern')) {
+      <mat-error>Debe contener mayuscula, minuscula y numero.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Confirmar password</mat-label>
+    <input
+      matInput
+      [type]="hideConfirmPassword() ? 'password' : 'text'"
+      autocomplete="new-password"
+      formControlName="confirmPassword"
+    />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      aria-label="Mostrar u ocultar confirmacion de password"
+      (click)="toggleConfirmPasswordVisibility()"
+    >
+      <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+    @if (
+      form.controls.confirmPassword.hasError('required') && form.controls.confirmPassword.touched
+    ) {
+      <mat-error>Confirma el password.</mat-error>
+    }
+    @if (form.hasError('passwordsMismatch') && form.controls.confirmPassword.touched) {
+      <mat-error>Los passwords no coinciden.</mat-error>
+    }
+  </mat-form-field>
+
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  <button mat-flat-button type="submit" class="full-width" [disabled]="form.invalid || loading()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <mat-icon>person_add</mat-icon>
+    }
+    Registrarme
+  </button>
+</form>
+
+<div class="auth-footer">
+  <span>Ya tienes cuenta?</span>
+  <a mat-button routerLink="/auth/login">Iniciar sesion</a>
+</div>

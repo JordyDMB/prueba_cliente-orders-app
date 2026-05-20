@@ -1,0 +1,28 @@
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Cliente</mat-label>
+  <input
+    matInput
+    [formControl]="searchControl"
+    [matAutocomplete]="auto"
+    [required]="required()"
+    [placeholder]="placeholder()"
+    (blur)="onBlur()"
+  />
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    [displayWith]="displayCustomer"
+    (optionSelected)="onSelect($event)"
+  >
+    @for (customer of results(); track customer.id) {
+      <mat-option [value]="customer">{{ customer.fullName }} - {{ customer.email }}</mat-option>
+    }
+    @if (loading()) {
+      <mat-option disabled>
+        <span class="loading-option">
+          <mat-spinner diameter="18" />
+          Buscando...
+        </span>
+      </mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>

@@ -1,0 +1,33 @@
+.empty-state {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  padding: 40px 24px;
+  border: 1px dashed var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+  text-align: center;
+}
+
+mat-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--mat-sys-primary);
+  font-size: 40px;
+}
+
+h2 {
+  margin: 12px 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  max-width: 520px;
+  margin: 8px 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.actions {
+  margin-top: 20px;
+}

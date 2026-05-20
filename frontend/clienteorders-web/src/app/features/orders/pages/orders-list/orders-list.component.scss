@@ -1,0 +1,68 @@
+.filters-card {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.4fr) minmax(150px, 0.8fr) minmax(220px, 1.2fr) minmax(150px, 0.8fr)
+    minmax(150px, 0.8fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.table-panel {
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+}
+
+table {
+  width: 100%;
+}
+
+.actions-header,
+.actions-cell {
+  width: 56px;
+  text-align: right;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 56px;
+}
+
+.error-banner {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--mat-sys-error) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mat-sys-error-container) 70%, transparent);
+  color: var(--mat-sys-error);
+}
+
+.danger {
+  color: var(--mat-sys-error);
+}
+
+@media (max-width: 1100px) {
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table-panel {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 780px;
+  }
+}

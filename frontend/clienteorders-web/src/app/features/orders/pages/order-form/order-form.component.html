@@ -1,0 +1,103 @@
+<app-page-header
+  [title]="isEditMode() ? 'Editar pedido' : 'Nuevo pedido'"
+  [description]="orderNumber() ?? 'Selecciona cliente, fecha e items del pedido.'"
+>
+  <button mat-button type="button" (click)="cancel()">Cancelar</button>
+</app-page-header>
+
+@if (loading()) {
+  <div class="loading-container">
+    <mat-spinner />
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-card>
+      <mat-card-content>
+        <h3>Informacion general</h3>
+        <div class="grid-2">
+          <app-customer-autocomplete
+            [initialCustomerId]="form.controls.customerId.value || null"
+            [required]="true"
+            (customerSelected)="onCustomerSelected($event)"
+          />
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha del pedido</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="orderDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="picker" />
+            <mat-datepicker #picker />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notas</mat-label>
+          <textarea matInput formControlName="notes" rows="3" maxlength="1000"></textarea>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="items-card">
+      <mat-card-content>
+        <div class="items-header">
+          <h3>Items del pedido</h3>
+          <button mat-stroked-button type="button" (click)="addItem()">
+            <mat-icon>add</mat-icon>
+            Agregar item
+          </button>
+        </div>
+
+        <div formArrayName="items">
+          @for (itemGroup of items.controls; track $index; let i = $index) {
+            <div class="item-row" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="item-name">
+                <mat-label>Producto</mat-label>
+                <input matInput formControlName="productName" maxlength="200" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="item-qty">
+                <mat-label>Cantidad</mat-label>
+                <input matInput type="number" formControlName="quantity" min="1" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="item-price">
+                <mat-label>Precio unit.</mat-label>
+                <input matInput type="number" formControlName="unitPrice" min="0" step="0.01" />
+                <span matTextPrefix>$</span>
+              </mat-form-field>
+
+              <div class="item-subtotal">
+                {{ itemSubtotal(itemGroup) | currency: 'USD' : 'symbol' : '1.2-2' }}
+              </div>
+
+              <button
+                mat-icon-button
+                type="button"
+                aria-label="Eliminar item"
+                [disabled]="items.length === 1"
+                (click)="removeItem(i)"
+              >
+                <mat-icon color="warn">delete</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="total-row">
+          <strong>Total:</strong>
+          <strong>{{ totalAmount() | currency: 'USD' : 'symbol' : '1.2-2' }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="form-actions">
+      <button mat-button type="button" [disabled]="saving()" (click)="cancel()">Cancelar</button>
+      <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">
+        @if (saving()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          {{ isEditMode() ? 'Guardar cambios' : 'Crear pedido' }}
+        }
+      </button>
+    </div>
+  </form>
+}

@@ -1,0 +1,14 @@
+:host ::ng-deep mat-chip.status-pending {
+  background-color: #bbdefb;
+  color: #0d47a1;
+}
+
+:host ::ng-deep mat-chip.status-completed {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+}
+
+:host ::ng-deep mat-chip.status-cancelled {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+}

@@ -1,0 +1,82 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="firstName" maxlength="100" />
+      @if (form.controls.firstName.hasError('required') && form.controls.firstName.touched) {
+        <mat-error>Requerido.</mat-error>
+      }
+      @if (form.controls.firstName.hasError('maxlength')) {
+        <mat-error>Maximo 100 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Apellido</mat-label>
+      <input matInput formControlName="lastName" maxlength="100" />
+      @if (form.controls.lastName.hasError('required') && form.controls.lastName.touched) {
+        <mat-error>Requerido.</mat-error>
+      }
+      @if (form.controls.lastName.hasError('maxlength')) {
+        <mat-error>Maximo 100 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="span-2">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" maxlength="256" />
+      @if (form.controls.email.hasError('required') && form.controls.email.touched) {
+        <mat-error>Requerido.</mat-error>
+      }
+      @if (form.controls.email.hasError('email')) {
+        <mat-error>Email invalido.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Telefono</mat-label>
+      <input matInput formControlName="phone" maxlength="30" />
+      @if (form.controls.phone.hasError('required') && form.controls.phone.touched) {
+        <mat-error>Requerido.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Documento</mat-label>
+      <input matInput formControlName="documentNumber" maxlength="13" />
+      @if (
+        form.controls.documentNumber.hasError('required') && form.controls.documentNumber.touched
+      ) {
+        <mat-error>Requerido.</mat-error>
+      }
+      @if (form.controls.documentNumber.hasError('pattern')) {
+        <mat-error>Solo digitos.</mat-error>
+      }
+      @if (form.controls.documentNumber.hasError('minlength')) {
+        <mat-error>Minimo 10 digitos.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="span-2">
+      <mat-label>Direccion</mat-label>
+      <textarea matInput formControlName="address" rows="2" maxlength="300"></textarea>
+    </mat-form-field>
+
+    @if (form.hasError('server')) {
+      <div class="error-banner span-2">{{ form.errors?.['server'] }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [disabled]="loading()" (click)="cancel()">Cancelar</button>
+  <button mat-flat-button type="button" [disabled]="form.invalid || loading()" (click)="submit()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      {{ isEditMode ? 'Guardar cambios' : 'Crear cliente' }}
+    }
+  </button>
+</mat-dialog-actions>

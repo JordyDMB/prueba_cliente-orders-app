@@ -1,0 +1,38 @@
+<mat-sidenav-container class="layout">
+  <mat-sidenav class="sidenav" mode="side" opened>
+    <div class="brand">
+      <span class="brand-mark">CO</span>
+      <span class="brand-text">ClienteOrders</span>
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/customers" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>group</mat-icon>
+        <span matListItemTitle>Clientes</span>
+      </a>
+      <a mat-list-item routerLink="/orders" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>receipt_long</mat-icon>
+        <span matListItemTitle>Pedidos</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content-shell">
+    <mat-toolbar class="topbar">
+      <span class="section-title">Gestion comercial</span>
+      <span class="spacer"></span>
+      <span class="user-name">{{ user()?.fullName ?? 'Usuario' }}</span>
+      <button mat-icon-button type="button" aria-label="Cerrar sesion" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

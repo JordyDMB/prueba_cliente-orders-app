@@ -1,0 +1,29 @@
+.DS_Store
+
+# .NET build outputs
+**/bin/
+**/obj/
+
+# Configuraciones locales con secretos — NO subir
+backend/src/ClienteOrders.API/appsettings.Development.json
+backend/src/ClienteOrders.Auth.API/appsettings.Development.json
+
+# Frontend — dependencias y build
+frontend/clienteorders-web/node_modules/
+frontend/clienteorders-web/dist/
+frontend/clienteorders-web/.angular/
+
+# IDE/user files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Claude Code
+.claude/
+
+# macOS
+**/.DS_Store
+
+# Documento de la prueba técnica
+*.pdf

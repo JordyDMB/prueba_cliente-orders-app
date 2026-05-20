@@ -1,0 +1,41 @@
+<app-page-header
+  title="Dashboard"
+  description="Resumen operativo de clientes activos, pedidos y actividad reciente."
+/>
+
+<section class="metric-grid">
+  <mat-card>
+    <mat-card-content>
+      <mat-icon>shopping_cart</mat-icon>
+      <span>Total pedidos</span>
+      <strong>0</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card>
+    <mat-card-content>
+      <mat-icon>done_all</mat-icon>
+      <span>Completados</span>
+      <strong>0</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card>
+    <mat-card-content>
+      <mat-icon>pending_actions</mat-icon>
+      <span>Pendientes</span>
+      <strong>0</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card>
+    <mat-card-content>
+      <mat-icon>group</mat-icon>
+      <span>Clientes activos</span>
+      <strong>0</strong>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<app-empty-state
+  icon="monitoring"
+  title="Estadisticas pendientes"
+  message="La conexion del dashboard se completara con el servicio de estadisticas."
+/>

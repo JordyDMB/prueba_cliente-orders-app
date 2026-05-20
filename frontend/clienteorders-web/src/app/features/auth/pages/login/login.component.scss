@@ -1,0 +1,55 @@
+h2 {
+  margin: 0;
+  color: var(--mat-sys-on-surface);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.auth-subtitle {
+  margin: 8px 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+button[type='submit'] {
+  min-height: 48px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+button[type='submit'] ::ng-deep .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.error-banner {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--mat-sys-error) 40%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mat-sys-error-container) 60%, transparent);
+  color: var(--mat-sys-error);
+  font-size: 0.875rem;
+}
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 20px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+}

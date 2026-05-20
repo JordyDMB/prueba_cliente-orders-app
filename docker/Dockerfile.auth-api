@@ -1,0 +1,24 @@
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+WORKDIR /app
+EXPOSE 5001
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Copiar solo los .csproj primero para aprovechar la caché de capas de Docker
+COPY backend/src/ClienteOrders.Auth.API/ClienteOrders.Auth.API.csproj src/ClienteOrders.Auth.API/
+COPY backend/src/ClienteOrders.Application/ClienteOrders.Application.csproj src/ClienteOrders.Application/
+COPY backend/src/ClienteOrders.Domain/ClienteOrders.Domain.csproj src/ClienteOrders.Domain/
+COPY backend/src/ClienteOrders.Infrastructure/ClienteOrders.Infrastructure.csproj src/ClienteOrders.Infrastructure/
+
+RUN dotnet restore src/ClienteOrders.Auth.API/ClienteOrders.Auth.API.csproj
+
+COPY backend/src/ src/
+
+RUN dotnet publish src/ClienteOrders.Auth.API/ClienteOrders.Auth.API.csproj \
+    -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "ClienteOrders.Auth.API.dll"]
